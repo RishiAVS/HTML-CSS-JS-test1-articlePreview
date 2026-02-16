@@ -1,0 +1,211 @@
+*, *::after, *::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    
+    --Very-Dark-Grayish-Blue: hsl(217, 19%, 35%);
+    --Desaturated-Dark-Blue: hsl(214, 17%, 51%);
+    --Grayish-Blue: hsl(212, 23%, 69%); 
+    --Light-Grayish-Blue: hsl(210, 46%, 95%);
+    --White: hsl(0, 0%, 100%);
+
+}
+
+body {
+    background-color: var(--Light-Grayish-Blue);
+    font-size: calc(13rem/16);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Manrope", sans-serif;
+}
+
+/* --------------- fonts --------------- */
+.card__title {
+    font-size: 1.23em;
+    font-weight: 700;
+    color: var(--Very-Dark-Grayish-Blue);
+}
+
+.card__description {
+    font-weight: 500;
+    color: var(--Desaturated-Dark-Blue);
+}
+
+.author__name {
+    font-weight: 700;
+    color: var(--Very-Dark-Grayish-Blue);
+}
+
+.card__date {
+    color: var(--Grayish-Blue);
+    font-weight: 500;
+}
+
+.share-text {
+    color: var(--Grayish-Blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+}
+
+/* --------------- Main --------------- */
+
+.card {
+    background-color: var(--White);
+    width: 24em;
+    border-radius: 1em;
+}
+
+/* Main image */
+.card__image {
+    width: 100%;
+    height: 16em;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 1em 1em 0 0;
+}
+
+/* Info */
+.card__info {
+    margin-block: 2.5em 1.5em;
+    margin-inline: 2.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+/* Footer */
+.card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 6em;
+    border-radius: 0 0 1em 1em;
+    position: relative;
+}
+
+.card__author {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    margin-inline-start: 2.3em;
+}
+
+.author-picture {
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+}
+
+.share-icon__container {
+    width: 2.5em;
+    height: 2.5em;
+    background-color: var(--Light-Grayish-Blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-inline-end: 2.3em;
+    cursor: pointer;
+}
+
+.share-icon {
+    mask-image: url(images/icon-share.svg);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    background-color: var(--Very-Dark-Grayish-Blue);
+    width: 50%;
+    height: 50%;
+}
+
+.card__social-media {
+    display: none;
+}
+
+.card__social-media img {
+    cursor: pointer;
+}
+
+/* Footer (active) */
+.card__footer.active {
+    background-color: var(--Very-Dark-Grayish-Blue);
+}
+
+.card__footer.active .card__social-media {
+    display: flex;
+    margin-inline-start: 2.3em;
+    gap: 1em;
+}
+
+.card__footer.active .card__author{
+    display: none;
+}
+
+.card__footer.active .share-icon__container {
+    background-color: var(--Desaturated-Dark-Blue);
+}
+
+.card__footer.active .share-icon {
+    mask-image: url(images/icon-share.svg);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    background-color: var(--White);
+}
+
+/* Media Querie */
+@media screen and (min-width: 60em) {
+    .card {
+        display: grid;
+        grid-template-columns: 3fr 4fr;
+        width: 55em;
+    }
+
+    .card__image {
+        height: 100%;
+        border-radius: 1em 0 0 1em;
+    }
+
+    .card__title {
+        font-size: 1.5em;
+    }
+
+    .card__info {
+        margin-block-end: 0;
+    }
+
+    .card__footer.active {
+        background-color: var(--White);
+    }
+
+    .card__footer.active .card__author{
+        display: flex;
+    }
+
+    .card__footer.active .card__social-media {
+        position: absolute;
+        background-color: var(--Very-Dark-Grayish-Blue);
+        padding: 1.5em 2.5em;
+        border-radius: 1em;
+        right: -5.6em;
+        bottom: 6em;
+        box-shadow: 0 0.5em 0.5em var(--Light-Grayish-Blue);
+    }
+
+    .card__social-media::before {
+        content: "";
+        position: absolute;
+        border-top: 1em solid var(--Very-Dark-Grayish-Blue);
+        border-right: 1em solid transparent;
+        border-left: 1em solid transparent;
+        border-bottom: 1em solid transparent;
+        left: 50%;
+        bottom: -2em;
+        transform: translateX(-50%);
+    }
+}
